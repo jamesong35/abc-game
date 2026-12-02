@@ -5,9 +5,14 @@ function audio() {
   if (!ctx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
+    // iPhones mute Web Audio when the ring/silent switch is on silent. The
+    // game's voice is the point of the game, so play it like a media app
+    // (Safari 16.4+; ignored elsewhere).
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
     ctx = new Ctx();
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  // "interrupted" happens on iOS after a call or switching apps.
+  if (ctx.state !== 'running') ctx.resume().catch(() => {});
   return ctx;
 }
 
