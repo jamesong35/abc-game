@@ -84,7 +84,12 @@ for (const part of allParts()) {
     continue;
   }
   const { text } = await asr(readWav(wav));
-  const s = score(part, text);
+  // A spelled word ("Pet! P, E, T.") must also start with the right word:
+  // a wrong vowel ("Pat") can hide behind correctly spelled letters.
+  const spelled = part.match(/^([A-Z][a-z]+)! [A-Z](?:, [A-Z])+\.$/);
+  const first = words(text)[0] || '';
+  const word = spelled?.[1].toLowerCase();
+  const s = spelled && first !== word && first !== word + word ? Math.min(0.5, score(part, text)) : score(part, text);
   checked++;
   if (s < 1) flagged.push({ name, part, heard: text.trim(), s });
 }

@@ -23,7 +23,8 @@ export const P = {
   // Find the Letter / Find the Word. `target` is a capital letter or a word.
   pickCase: () => ['Pick capital letters or lowercase letters!'],
   find: (words, target) => [`Find the ${kindOf(words)} ${target}!`],
-  wrong: (words, choice) => [`That's the ${kindOf(words)} ${choice}. Try again!`],
+  // "Try again!" is its own clip, shared by every wrong answer.
+  wrong: (words, choice) => [`That's the ${kindOf(words)} ${choice}.`, 'Try again!'],
   praise: (text) => [text],
   found: (c, prev, firstTime, rarity, foundAll) => [
     prev ? `Whoa! ${prev.name} evolved into ${c.name}!`

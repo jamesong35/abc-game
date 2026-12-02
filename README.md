@@ -13,17 +13,21 @@ Plain HTML, CSS and JavaScript with no build step. Speech plays pre-made AI voic
 
 ## Voice clips
 
-Everything the game says is listed in `js/phrases.js`, and `audio/` has a voice clip for each phrase, made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), a free open-source AI voice. The clips sound the same on every device and work offline once played. Anything without a clip uses the device's own voice.
+Everything the game says is listed in `js/phrases.js`, and `audio/` has a voice clip for each phrase, voiced by **en-US-Neural2-F**, a [Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech) voice. The clips sound the same on every device and work offline once played. Anything without a clip uses the device's own voice.
 
-After changing the words, letters, pets or phrases, make the new clips and check them:
+After changing the words, letters, pets or phrases, make the new clips and check them. This needs a Google Cloud API key, restricted to the Cloud Text-to-Speech API, in `tools/.env` (one line: `GOOGLE_TTS_API_KEY=...`; git ignores the file):
 
 ```bash
 cd tools && npm install && cd ..
-node tools/make-voice-clips.mjs
+PROVIDER=google VOICE=en-US-Neural2-F node tools/make-voice-clips.mjs
 node tools/check-voice-clips.mjs
 ```
 
-The check uses Whisper (speech-to-text) to flag clips that don't sound like their text. Remake one with `ONLY=<clip-name> SPEED=0.8 node tools/make-voice-clips.mjs`.
+Only missing clips are made. Neural2 voices are free for the first 1 million characters a month, and the whole game is about 16,000. Spelled words end in "!" ("Wed! W, E, D.") so voices don't read them as abbreviations like "Wednesday".
+
+The check uses Whisper (speech-to-text) to flag clips that don't sound like their text, including spelled words whose opening word is wrong. Whisper often mishears Neural2-F's short opening words (bat → "that"), so trust your ear over the check. To remake a clip, add `ONLY=<clip-name>` to the command. To pin a word's exact sounds, add it to `PRONOUNCE` in `tools/make-voice-clips.mjs`; try one first with `PIN='{"bed":"bɛd"}'`.
+
+Other voices the tool supports: `PROVIDER=elevenlabs` (its free plan's audio can't be used commercially) and `PROVIDER=kokoro` (free and runs on this computer, but it gets short vowels wrong, e.g. pet → "pat").
 
 ## Getting a friendlier voice (fallback)
 

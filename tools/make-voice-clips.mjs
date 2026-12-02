@@ -1,19 +1,21 @@
 // Make the voice clips in audio/: one clip for every phrase part in
 // js/phrases.js, skipping clips that already exist (FORCE=1 remakes them all).
 //
-// Two voice services:
-//   PROVIDER=elevenlabs  ElevenLabs (paid; needs ELEVENLABS_API_KEY in tools/.env)
+// Voice services:
+//   PROVIDER=google      Google Cloud Text-to-Speech (free tier; needs GOOGLE_TTS_API_KEY in tools/.env)
+//   PROVIDER=elevenlabs  ElevenLabs (needs ELEVENLABS_API_KEY in tools/.env)
 //   PROVIDER=kokoro      Kokoro, a free open-source voice that runs on this computer
 //
 // One-time setup:  cd tools && npm install
 // Then:            PROVIDER=elevenlabs node tools/make-voice-clips.mjs
 // Options:
-//   VOICE=<id or name>   ElevenLabs voice id, or Kokoro voice (default af_heart)
+//   VOICE=<id or name>   Google voice name, ElevenLabs voice id, or Kokoro voice (default af_heart)
 //   SPEED=0.9            speaking speed
 //   ONLY=<clip,clip>     just these clips (always remade)
 //   OUT=<folder>         write somewhere other than audio/ (for trying voices)
 //   FORCE=1              remake every clip
-//   LIST_VOICES=1        ElevenLabs: list the ready-made voices and stop
+//   LIST_VOICES=1        Google/ElevenLabs: list the voices and stop
+//   PIN='{"pet":"pɛt"}'   Google: try pinned sounds without editing PRONOUNCE
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -48,7 +50,7 @@ async function eleven(path, init = {}) {
   return res;
 }
 
-if (process.env.LIST_VOICES) {
+if (process.env.LIST_VOICES && PROVIDER === 'elevenlabs') {
   const { voices } = await (await eleven('/v2/voices?category=premade&page_size=100')).json();
   for (const v of voices) console.log(v.voice_id, v.name.padEnd(12), Object.values(v.labels || {}).join(', '));
   process.exit(0);
@@ -65,6 +67,61 @@ async function elevenSynth(text) {
   });
   const pcm = new Int16Array((await res.arrayBuffer()).slice(0));
   return { samples: Float32Array.from(pcm, (s) => s / 32768), rate: 24000 };
+}
+
+// --- Google Cloud -------------------------------------------------------------
+const GOOGLE = 'https://texttospeech.googleapis.com/v1';
+
+async function google(path, body) {
+  const key = process.env.GOOGLE_TTS_API_KEY;
+  if (!key) throw new Error('Add GOOGLE_TTS_API_KEY=... to tools/.env first.');
+  const res = await fetch(GOOGLE + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'X-Goog-Api-Key': key, 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Google ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return res.json();
+}
+
+if (process.env.LIST_VOICES && PROVIDER === 'google') {
+  const { voices } = await google('/voices?languageCode=en-US');
+  for (const v of voices.sort((a, b) => a.name.localeCompare(b.name))) console.log(v.name.padEnd(28), v.ssmlGender);
+  process.exit(0);
+}
+
+// Exact sounds (IPA) for words a voice gets wrong, used through SSML. Each
+// voice has its own list, found with the Whisper check (e.g. Aoede said "Bed!"
+// as "dead"). Add a word if the check keeps flagging it.
+const PRONOUNCE = {
+  'en-US-Chirp3-HD-Aoede': { bed: 'bɛd', hid: 'hɪd' },
+  'en-US-Neural2-F': {},
+};
+
+function googleInput(text) {
+  const pins = { ...PRONOUNCE[process.env.VOICE], ...(process.env.PIN ? JSON.parse(process.env.PIN) : {}) };
+  const words = Object.keys(pins).filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(text));
+  if (!words.length) return { text };
+  let ssml = text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  for (const w of words) ssml = ssml.replace(new RegExp(`\\b(${w})\\b`, 'gi'), `<phoneme alphabet="ipa" ph="${pins[w]}">$1</phoneme>`);
+  return { ssml: `<speak>${ssml}</speak>` };
+}
+
+async function googleSynth(text) {
+  const voice = process.env.VOICE;
+  const { audioContent } = await google('/text:synthesize', {
+    input: googleInput(text),
+    voice: { languageCode: voice.split('-').slice(0, 2).join('-'), name: voice },
+    audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000, speakingRate: SPEED },
+  });
+  // LINEAR16 comes back as a WAV file: find its data chunk.
+  const b = Buffer.from(audioContent, 'base64');
+  let off = 12;
+  while (b.toString('ascii', off, off + 4) !== 'data') off += 8 + b.readUInt32LE(off + 4);
+  const n = Math.floor(Math.min(b.readUInt32LE(off + 4), b.length - off - 8) / 2);
+  const samples = new Float32Array(n);
+  for (let i = 0; i < n; i++) samples[i] = b.readInt16LE(off + 8 + i * 2) / 32768;
+  return { samples, rate: b.readUInt32LE(24) };
 }
 
 // --- Kokoro -------------------------------------------------------------------
@@ -127,7 +184,8 @@ function writeWav(path, samples, rate) {
 }
 
 async function clip(name, text) {
-  const { samples, rate } = PROVIDER === 'elevenlabs' ? await elevenSynth(text) : await kokoroSynth(text);
+  const synth = { google: googleSynth, elevenlabs: elevenSynth, kokoro: kokoroSynth }[PROVIDER];
+  const { samples, rate } = await synth(text);
   const wav = join(outDir, name + '.wav');
   writeWav(wav, trim(samples, rate), rate);
   // AAC in .m4a plays in every modern browser (Safari, Chrome, Firefox, Edge, Android).
@@ -136,7 +194,7 @@ async function clip(name, text) {
 }
 
 // --- Main ---------------------------------------------------------------------
-if (PROVIDER === 'elevenlabs' && !process.env.VOICE) throw new Error('Set VOICE to an ElevenLabs voice id (LIST_VOICES=1 lists them).');
+if (PROVIDER !== 'kokoro' && !process.env.VOICE) throw new Error('Set VOICE (LIST_VOICES=1 lists them).');
 mkdirSync(outDir, { recursive: true });
 const wanted = new Map(allParts().map((p) => [clipName(p), p]));
 
@@ -150,7 +208,14 @@ let chars = 0;
 const started = Date.now();
 for (const [name, text] of wanted) {
   if (only ? !only.has(name) : existsSync(join(outDir, name + '.m4a')) && !process.env.FORCE) continue;
-  await clip(name, text);
+  try {
+    await clip(name, text);
+  } catch (e) {
+    // Out of credits (or another service error): keep what's made so far.
+    // Running again later carries on where this stopped.
+    console.log(`Stopped at "${text}": ${e.message}`);
+    break;
+  }
   made++;
   chars += text.length;
   if (made % 25 === 0) console.log(`${made} made (${Math.round((Date.now() - started) / 1000)}s) — ${text}`);
