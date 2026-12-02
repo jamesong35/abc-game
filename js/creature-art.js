@@ -1,4 +1,4 @@
-// Draws a critter as an SVG from its parts list (see creatures.js).
+// Draws a pet as an SVG from its parts list (see creatures.js).
 // Everything is built from simple shapes in a 200×200 box.
 //
 // Head parts (ears, face, hats, marks) are drawn once around a reference head

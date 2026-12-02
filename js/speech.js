@@ -1,6 +1,10 @@
-// Thin wrapper around the browser's built-in text-to-speech.
+// Speech: pre-made voice clips where we have them, otherwise the browser's
+// built-in text-to-speech.
 // Each device has its own set of voices, so we score them and use the most
 // natural-sounding English voice available.
+import { audioContext } from './sounds.js';
+import { clipName } from './phrases.js';
+
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 
 // Natural, friendly voices on common devices:
@@ -65,10 +69,97 @@ if (synth) {
   window.addEventListener('offline', pickVoice);
 }
 
-export const speechAvailable = () => !!synth;
+// Clips need Web Audio; the fallback needs the device voice.
+export const speechAvailable = () => !!synth || (clipNames.size > 0 && !!(window.AudioContext || window.webkitAudioContext));
 
-export function say(text) {
+// --- Recorded clips ---------------------------------------------------------
+// Pre-made AI voice clips (audio/*.m4a, made with Kokoro) sound the same on
+// every device. audio/clips.json lists which clips exist; anything without a
+// clip falls back to the device voice.
+let clipNames = new Set();
+const clipList = fetch('audio/clips.json')
+  .then((r) => (r.ok ? r.json() : []))
+  .then((names) => { clipNames = new Set(names); })
+  .catch(() => {});
+
+const buffers = new Map(); // clip name -> Promise<AudioBuffer>
+let playing = []; // sources currently scheduled
+let playId = 0;
+
+// Trim the silence the voice model and the encoder leave around each clip,
+// so letters spelled one after another keep an even rhythm.
+function trim(ctx, buf) {
+  const data = buf.getChannelData(0);
+  const threshold = 0.01;
+  let start = 0;
+  let end = data.length - 1;
+  while (start < end && Math.abs(data[start]) < threshold) start++;
+  while (end > start && Math.abs(data[end]) < threshold) end--;
+  const pad = Math.floor(buf.sampleRate * 0.03);
+  start = Math.max(0, start - pad);
+  end = Math.min(data.length, end + pad);
+  const out = ctx.createBuffer(1, end - start, buf.sampleRate);
+  out.copyToChannel(data.subarray(start, end), 0);
+  return out;
+}
+
+function loadClip(ctx, name) {
+  if (!buffers.has(name)) {
+    const p = fetch(`audio/${name}.m4a`)
+      .then((r) => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); })
+      .then((b) => new Promise((ok, fail) => ctx.decodeAudioData(b, ok, fail)))
+      .then((buf) => trim(ctx, buf));
+    p.catch(() => buffers.delete(name)); // allow a retry later
+    buffers.set(name, p);
+  }
+  return buffers.get(name);
+}
+
+function stopClips() {
+  playId++;
+  for (const s of playing) { try { s.stop(); } catch {} }
+  playing = [];
+}
+
+const GAP = 0.2; // seconds between the parts of a phrase
+
+// Say a phrase from phrases.js (a list of parts, or a single string). Plays the
+// voice clips when every part has one, otherwise uses the device voice.
+export async function say(phrase) {
+  const parts = [].concat(phrase);
+  const text = parts.join(' ');
   window.__lastSpoken = text; // handy for testing
+  window.__lastClips = null;
+  stopClips();
+  synth?.cancel();
+  const id = playId;
+  const ctx = audioContext();
+  await clipList;
+  if (id !== playId) return; // something else started speaking meanwhile
+  const names = parts.map(clipName);
+  if (!ctx || !names.every((n) => clipNames.has(n))) return speakText(text);
+  let bufs;
+  try {
+    bufs = await Promise.all(names.map((n) => loadClip(ctx, n)));
+  } catch {
+    if (id === playId) speakText(text);
+    return;
+  }
+  if (id !== playId) return;
+  window.__lastClips = names; // handy for testing
+  let t = ctx.currentTime + 0.05;
+  for (const buf of bufs) {
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    src.start(t);
+    t += buf.duration + GAP;
+    playing.push(src);
+  }
+}
+
+// The device's own voice.
+function speakText(text) {
   if (!synth) return;
   if (!voice) pickVoice();
   synth.cancel();
@@ -81,6 +172,7 @@ export function say(text) {
 }
 
 export function stopSpeech() {
+  stopClips();
   synth?.cancel();
 }
 

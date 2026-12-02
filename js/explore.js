@@ -1,6 +1,7 @@
 import { LETTERS, TILE_COLORS } from './letters.js';
 import { WORD_FAMILIES } from './words.js';
 import { say } from './speech.js';
+import { P } from './phrases.js';
 import { replay } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
@@ -53,7 +54,7 @@ export function enterExplore(m) {
     });
   }
   showGrid();
-  say(words ? 'Tap a word family!' : 'Tap a letter!');
+  say(P.tapPrompt(words));
 }
 
 function open(i) {
@@ -85,12 +86,9 @@ function open(i) {
 function speak() {
   if (mode === 'words') {
     const { word } = WORD_FAMILIES[family].words[index];
-    const Word = word[0].toUpperCase() + word.slice(1);
-    // Say the word, then spell it. Capitals make the voice say the letter names.
-    say(`${Word}. ${word.toUpperCase().split('').join(', ')}.`);
+    say(P.spell(word));
   } else {
-    const { letter, word } = LETTERS[index];
-    say(`${letter}! ${letter} is for ${word}.`);
+    say(P.letterIntro(LETTERS[index]));
   }
 }
 

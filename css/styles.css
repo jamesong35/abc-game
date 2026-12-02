@@ -71,9 +71,10 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 .home-cards {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
   width: 100%;
-  max-width: 520px;
+  max-width: 560px;
   margin: 0 auto;
 }
 .home-card {
@@ -83,46 +84,67 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   box-shadow: var(--shadow);
   padding: 12px;
   display: grid;
-  grid-template-columns: minmax(84px, 0.8fr) 1.4fr;
-  align-items: center;
-  gap: 10px;
+  align-content: start;
+  gap: 8px;
 }
 .home-card-head {
   margin: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  font-size: clamp(22px, 5.5vw, 32px);
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(20px, 5vw, 28px);
   font-weight: 800;
   line-height: 1.1;
 }
-.home-card-head .ico { font-size: 1.5em; line-height: 1; }
+.home-card-head .ico { font-size: 1.2em; line-height: 1; }
 .home-card-btns { display: grid; gap: 8px; }
 .home-card-btns button {
   background: #fff;
   color: var(--ink);
-  min-height: 52px;
-  padding: 6px 12px;
+  min-height: 48px;
+  padding: 6px 10px;
   border-radius: 18px;
-  font-size: clamp(17px, 4.4vw, 22px);
+  font-size: clamp(15px, 4vw, 20px);
   font-weight: 800;
   line-height: 1.1;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
 }
+
+/* Play is the main thing to do: first, full width and much bigger. */
+.home-card-play {
+  grid-column: 1 / -1;
+  padding: 18px;
+  gap: 14px;
+  border-radius: 34px;
+}
+.home-card-play .home-card-head { font-size: clamp(36px, 10vw, 60px); flex-direction: column; gap: 4px; }
+.home-card-play .home-card-head .ico { font-size: 1.3em; }
+.home-card-play .home-card-btns { gap: 12px; }
+.home-card-play .home-card-btns button {
+  min-height: 84px;
+  font-size: clamp(22px, 6vw, 34px);
+  border-radius: 24px;
+}
+@media (min-width: 420px) {
+  .home-card-play .home-card-btns { grid-template-columns: 1fr 1fr; }
+}
 @media (min-width: 600px) {
-  /* Bigger stacked rows on upright tablets. */
-  .home-cards { max-width: 640px; gap: 20px; }
-  .home-card { padding: 18px; gap: 18px; }
-  .home-card-head { font-size: 36px; }
-  .home-card-btns { gap: 12px; }
-  .home-card-btns button { min-height: 72px; font-size: 26px; }
+  .home-cards { max-width: 720px; gap: 20px; }
+  .home-card { padding: 16px; gap: 12px; }
+  .home-card-btns { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .home-card-btns button { min-height: 60px; font-size: 22px; }
+  .home-card-play { padding: 26px; gap: 20px; }
+  .home-card-play .home-card-btns { gap: 18px; }
+  .home-card-play .home-card-btns button { min-height: 120px; font-size: 38px; }
 }
 @media (min-width: 768px) and (orientation: landscape), (min-width: 1000px) {
-  /* Wide screens: three squares side by side. */
-  .home-cards { grid-template-columns: repeat(3, 1fr); max-width: none; }
-  .home-card { grid-template-columns: 1fr; }
-  .home-card-btns button { font-size: 24px; }
+  /* Wide screens: big Play on the left, Explore and Collect stacked on the right. */
+  .home-cards { max-width: 1000px; grid-template-columns: 1.7fr 1fr; }
+  .home-card-play { grid-column: 1; grid-row: 1 / span 2; align-content: center; }
+  .home-card-play .home-card-btns { grid-template-columns: 1fr; }
+  .home-card-play .home-card-btns button { min-height: 100px; }
+  .home-card:not(.home-card-play) { align-content: center; }
 }
 @media (max-height: 600px) {
   .title { font-size: 56px; margin: 1vh 0; }
@@ -130,7 +152,9 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   .home-cards { gap: 10px; }
   .home-card { padding: 10px; }
   .home-card-btns { gap: 6px; }
-  .home-card-btns button { min-height: 48px; }
+  .home-card-btns button { min-height: 44px; }
+  .home-card-play .home-card-head { font-size: 36px; flex-direction: row; }
+  .home-card-play .home-card-btns button { min-height: 64px; font-size: 26px; }
 }
 
 .big-btn { min-height: clamp(110px, 22dvh, 150px); padding: 12px; line-height: 1.1; }
@@ -412,7 +436,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 #complete-text { font-size: clamp(30px, 6vw, 48px); font-weight: 800; }
 .complete .big-btn { min-width: 260px; }
 
-/* ---------- My Critters ---------- */
+/* ---------- My Pets ---------- */
 .set-tabs {
   display: flex;
   gap: 4px;
@@ -436,7 +460,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .animal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (min-width: 600px) { .animal-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 900px) { .animal-grid { grid-template-columns: repeat(6, 1fr); } }
-.critter-card {
+.pet-card {
   position: relative;
   background: var(--card);
   border: 3px solid transparent;
@@ -448,15 +472,15 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   align-items: center;
   justify-content: center;
 }
-.critter-card.rare { border-color: #ffc93c; background: #fffaf0; }
-.critter-card.super { border-color: var(--purple); background: #f8f2ff; box-shadow: var(--shadow), 0 0 14px rgba(131, 56, 236, 0.35); }
-.critter-card .num { position: absolute; top: 6px; left: 9px; font-size: 13px; font-weight: 800; opacity: 0.45; }
-.critter-card .art { width: clamp(64px, 20vw, 100px); aspect-ratio: 1; margin-top: 8px; }
-.critter-card .art svg { width: 100%; height: 100%; display: block; }
-.critter-card:not(.found) .art { filter: brightness(0); opacity: 0.22; }
-.critter-card.bounce .art { animation: bounce 0.6s; }
-.critter-name { font-size: clamp(14px, 3.4vw, 20px); font-weight: 800; line-height: 1.1; }
-.critter-meta { font-size: 13px; color: var(--orange); letter-spacing: 1px; }
+.pet-card.rare { border-color: #ffc93c; background: #fffaf0; }
+.pet-card.super { border-color: var(--purple); background: #f8f2ff; box-shadow: var(--shadow), 0 0 14px rgba(131, 56, 236, 0.35); }
+.pet-card .num { position: absolute; top: 6px; left: 9px; font-size: 13px; font-weight: 800; opacity: 0.45; }
+.pet-card .art { width: clamp(64px, 20vw, 100px); aspect-ratio: 1; margin-top: 8px; }
+.pet-card .art svg { width: 100%; height: 100%; display: block; }
+.pet-card:not(.found) .art { filter: brightness(0); opacity: 0.22; }
+.pet-card.bounce .art { animation: bounce 0.6s; }
+.pet-name { font-size: clamp(14px, 3.4vw, 20px); font-weight: 800; line-height: 1.1; }
+.pet-meta { font-size: 13px; color: var(--orange); letter-spacing: 1px; }
 .badge {
   position: absolute;
   top: 6px;
