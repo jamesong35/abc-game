@@ -1,12 +1,13 @@
 // Offline support. Network first (so updates show up right away),
 // falling back to the saved copy when there's no connection.
-const CACHE = 'abc-game-v5';
+const CACHE = 'abc-game-v10';
 const SHELL = [
   './',
   'index.html',
   'css/styles.css',
   'js/main.js',
   'js/letters.js',
+  'js/phrases.js',
   'js/speech.js',
   'js/sounds.js',
   'js/fx.js',
@@ -17,7 +18,8 @@ const SHELL = [
   'js/creatures.js',
   'js/creature-art.js',
   'js/words.js',
-  'js/word-critters.js',
+  'js/word-pets.js',
+  'audio/clips.json',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',

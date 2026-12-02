@@ -1,4 +1,4 @@
-// The game's own collectible critters. Each family evolves through 1–3 forms.
+// The game's own collectible pets. Each family evolves through 1–3 forms.
 // Artwork is drawn in code from the parts listed here (see creature-art.js).
 
 export const TYPES = {
@@ -23,7 +23,7 @@ export const RARITY = {
 
 // Body shapes: chibi (big head on a small body), blob, bulb (turnip), bug
 // (beetle shell), bird (egg), boulder, pear (big bottom), fish, quad (four
-// legs), star and serpent. A form can change its family's parts, so a critter
+// legs), star and serpent. A form can change its family's parts, so a pet
 // can change shape when it evolves.
 const LETTER_FAMILIES = [
   { type: 'fire', rarity: 'common', parts: { body: 'chibi', ears: 'pointy', tail: 'fluffy' }, forms: [
@@ -85,7 +85,7 @@ const LETTER_FAMILIES = [
 
 const SIZES = [0.78, 0.9, 1];
 
-// Turns a list of families into a numbered critter set with lookups.
+// Turns a list of families into a numbered pet set with lookups.
 export function buildSet(families) {
   const creatures = families.flatMap((fam, family) =>
     fam.forms.map((form, stage) => ({
@@ -109,6 +109,6 @@ export function buildSet(families) {
   };
 }
 
-// The critters found in Find the Letter.
+// The pets found in Find the Letter.
 export const LETTER_SET = buildSet(LETTER_FAMILIES);
 export const numberLabel = (c) => `#${String(c.num).padStart(3, '0')}`;

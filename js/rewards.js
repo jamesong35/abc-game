@@ -1,15 +1,15 @@
-// Mystery critters: each correct answer reveals one piece. Five pieces
-// completes the critter and adds it to the collection.
+// Mystery pets: each correct answer reveals one piece. Five pieces
+// completes the pet and adds it to the collection.
 //
 // A family's first form is found first. Each time that family comes up
-// again, the next form is the reward, so the critter "evolves".
+// again, the next form is the reward, so the pet "evolves".
 //
-// Each level has its own critter set and its own saved progress.
+// Each level has its own pet set and its own saved progress.
 import { RARITY, LETTER_SET } from './creatures.js';
-import { WORD_SET } from './word-critters.js';
+import { WORD_SET } from './word-pets.js';
 
 export const PIECES = 5;
-// Piece 0 is the center, which gives the critter away, so it's always revealed last.
+// Piece 0 is the center, which gives the pet away, so it's always revealed last.
 const CENTER = 0;
 
 function createRewards(KEY, set) {
@@ -65,11 +65,11 @@ function createRewards(KEY, set) {
   function pickNext() {
     const next = nextForms();
     if (next.length) return weightedPick(next);
-    // Everything found: any critter can come again (shown as ×2, ×3…).
+    // Everything found: any pet can come again (shown as ×2, ×3…).
     return weightedPick(set.creatures.filter((c) => c.id !== state.lastId));
   }
 
-  // The critter being revealed right now (starts a new one if needed).
+  // The pet being revealed right now (starts a new one if needed).
   function current() {
     if (!state.current) {
       state.current = { id: pickNext().id, pieces: [] };
@@ -78,7 +78,7 @@ function createRewards(KEY, set) {
     return { creature: set.byId(state.current.id), pieces: [...state.current.pieces] };
   }
 
-  // Reveal one more piece. Returns which piece, and whether the critter is done.
+  // Reveal one more piece. Returns which piece, and whether the pet is done.
   function addPiece() {
     const { creature, pieces } = current();
     const hidden = [...Array(PIECES).keys()].filter((i) => !pieces.includes(i));
@@ -114,7 +114,7 @@ function createRewards(KEY, set) {
       save();
     },
     setCurrent(id) {
-      if (!set.byId(id)) return 'unknown critter';
+      if (!set.byId(id)) return 'unknown pet';
       state.current = { id, pieces: [] };
       save();
       return id;

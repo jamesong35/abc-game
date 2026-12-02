@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@huggingface/transformers": "^3.0.0",
+    "kokoro-js": "^1.2.1",
+    "phonemizer": "^1.2.1"
+  }
+}

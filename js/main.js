@@ -4,6 +4,7 @@ import { renderCollection } from './collection.js';
 import { say, stopSpeech, unlockSpeech } from './speech.js';
 import { unlockAudio } from './sounds.js';
 import { debug } from './rewards.js';
+import { P } from './phrases.js';
 
 function go(name, tab) {
   const leaving = document.querySelector('.screen.active');
@@ -21,7 +22,7 @@ function go(name, tab) {
   if (name === 'words') enterFind('words');
   if (name === 'collection') {
     const n = renderCollection(tab);
-    say(n ? `You have ${n} ${n === 1 ? 'critter' : 'critters'}!` : 'Play a game to find critters!');
+    say(P.petCount(n));
   }
 }
 

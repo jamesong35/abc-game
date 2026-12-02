@@ -28,6 +28,7 @@ function tone(freq, start, dur, type = 'triangle', vol = 0.18) {
 }
 
 export const unlockAudio = () => audio();
+export const audioContext = () => audio();
 
 export function chime() {
   [523, 659, 784].forEach((f, i) => tone(f, i * 0.08, 0.3));

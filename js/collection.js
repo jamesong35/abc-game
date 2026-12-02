@@ -2,6 +2,7 @@ import { TYPES, RARITY, numberLabel } from './creatures.js';
 import { creatureSVG } from './creature-art.js';
 import { letterRewards, wordRewards } from './rewards.js';
 import { say } from './speech.js';
+import { P } from './phrases.js';
 import { replay } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,10 +22,10 @@ const countFound = (r) => r.set.creatures.filter((c) => r.found()[c.id]).length;
 document.querySelectorAll('.set-tabs [data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
     renderCollection(b.dataset.tab);
-    say(tab === 'words' ? 'Word critters!' : 'Letter critters!');
+    say(P.setName(tab === 'words'));
   }));
 
-// Draws the chosen set (or the last one viewed). Returns how many critters
+// Draws the chosen set (or the last one viewed). Returns how many pets
 // have been found across both sets.
 export function renderCollection(which) {
   if (which === 'letters' || which === 'words') { tab = which; saveTab(); }
@@ -49,14 +50,14 @@ export function renderCollection(which) {
     const type = TYPES[c.type];
 
     const card = document.createElement('button');
-    card.className = `critter-card ${times ? `found ${c.rarity}` : ''}`;
-    card.setAttribute('aria-label', times ? `${numberLabel(c)} ${c.name}` : `${numberLabel(c)} mystery critter`);
+    card.className = `pet-card ${times ? `found ${c.rarity}` : ''}`;
+    card.setAttribute('aria-label', times ? `${numberLabel(c)} ${c.name}` : `${numberLabel(c)} mystery pet`);
     card.innerHTML = `
       <span class="num">${numberLabel(c)}</span>
       <span class="art">${creatureSVG(c)}</span>
-      <span class="critter-name"></span>
-      <span class="critter-meta">${times ? `${type.icon} ${'★'.repeat(RARITY[c.rarity].stars)}` : '&nbsp;'}</span>`;
-    card.querySelector('.critter-name').textContent = times ? c.name : '???';
+      <span class="pet-name"></span>
+      <span class="pet-meta">${times ? `${type.icon} ${'★'.repeat(RARITY[c.rarity].stars)}` : '&nbsp;'}</span>`;
+    card.querySelector('.pet-name').textContent = times ? c.name : '???';
 
     if (times > 1) {
       const badge = document.createElement('span');
@@ -67,16 +68,16 @@ export function renderCollection(which) {
 
     card.addEventListener('click', () => {
       if (times) {
-        say(`${c.name}! ${type.label} type.`);
+        say(P.pet(c));
         replay(card, 'bounce');
       } else {
-        say(tab === 'words' ? 'Play Find the Word to find this critter!' : 'Play Find the Letter to find this critter!');
+        say(P.notFound(tab === 'words'));
       }
     });
     grid.append(card);
   });
 
-  $('collection-count').textContent = `${count} of ${creatures.length} ${tab === 'words' ? 'word' : 'letter'} critters`;
+  $('collection-count').textContent = `${count} of ${creatures.length} ${tab === 'words' ? 'word' : 'letter'} pets`;
   $('all-done').hidden = count < creatures.length;
   return countFound(letterRewards) + countFound(wordRewards);
 }

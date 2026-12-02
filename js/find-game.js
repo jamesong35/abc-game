@@ -1,5 +1,6 @@
 import { LETTERS, TILE_COLORS } from './letters.js';
 import { say, speechAvailable } from './speech.js';
+import { P, PRAISE } from './phrases.js';
 import { chime, boop, fanfare } from './sounds.js';
 import { confetti, replay } from './fx.js';
 import { letterRewards, wordRewards, PIECES } from './rewards.js';
@@ -9,7 +10,6 @@ import { creatureSVG } from './creature-art.js';
 
 const $ = (id) => document.getElementById(id);
 const CASE_KEY = 'abcgame.case';
-const PRAISE = ['Great job!', 'You got it!', 'Super!', 'Way to go!', 'Awesome!'];
 
 const randomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
 function shuffle(arr) {
@@ -25,7 +25,7 @@ function shuffle(arr) {
 let mode = 'letters';
 const rewards = () => (mode === 'words' ? wordRewards : letterRewards);
 
-// Find the Word plays 5 words from one family (cat, hat, bat…) per critter.
+// Find the Word plays 5 words from one family (cat, hat, bat…) per pet.
 let family = null;
 let wordQueue = [];
 
@@ -85,7 +85,7 @@ export function enterFind(m = 'letters') {
   $('game').hidden = true;
   $('case-chooser').hidden = false;
   updateCaseButtons();
-  say('Pick capital letters or lowercase letters!');
+  say(P.pickCase());
 }
 
 export function leaveFind() {
@@ -168,15 +168,15 @@ function newRound() {
   $('prompt-text').innerHTML = speechAvailable()
     ? 'Listen'
     : `Find <span class="target">${words ? target : shown(target)}</span>`;
-  later(() => sayTarget(true), 350);
+  later(sayTarget, 350);
 }
 
-// The first time in a round: "Find the letter A!" or "Find the word cat!".
-// After that, the Listen button just says the letter or word.
-function sayTarget(full) {
+// "Find the letter A!" or "Find the word cat!", at the start of a round and
+// from the Listen button. (A lone "A!" is too short for the voice clips to
+// say clearly.)
+function sayTarget() {
   if (!playing() || !target) return;
-  const kind = mode === 'words' ? 'word' : 'letter';
-  say(full === true ? `Find the ${kind} ${target}!` : `${target}!`);
+  say(P.find(mode === 'words', target));
 }
 
 function choose(btn) {
@@ -186,7 +186,7 @@ function choose(btn) {
   if (L !== target) {
     replay(btn, 'wrong');
     boop();
-    say(`That's the ${mode === 'words' ? 'word' : 'letter'} ${L}. Try again!`);
+    say(P.wrong(mode === 'words', L));
     return;
   }
 
@@ -199,16 +199,16 @@ function choose(btn) {
   renderReveal(result);
 
   if (result.complete) {
-    say('Great job!');
+    say(P.praise('Great job!'));
     later(() => celebrate(result), 1100);
   } else {
-    say(randomItem(PRAISE));
+    say(P.praise(randomItem(PRAISE)));
     later(newRound, 1500);
   }
 }
 
 // The 5 reward pieces: a small center square plus four L-shaped corners around it,
-// so every piece covers a visible part of the critter. (Percent coordinates.)
+// so every piece covers a visible part of the pet. (Percent coordinates.)
 const PIECE_SHAPES = [
   'polygon(35% 35%, 65% 35%, 65% 65%, 35% 65%)',                      // center
   'polygon(0 0, 50% 0, 50% 35%, 35% 35%, 35% 50%, 0 50%)',            // top left
@@ -217,8 +217,8 @@ const PIECE_SHAPES = [
   'polygon(0 50%, 35% 50%, 35% 65%, 50% 65%, 50% 100%, 0 100%)',      // bottom left
 ];
 
-// Draw the mystery critter: a black silhouette with the revealed pieces in color on top.
-// When a critter was just completed, show it fully before the celebration.
+// Draw the mystery pet: a black silhouette with the revealed pieces in color on top.
+// When a pet was just completed, show it fully before the celebration.
 function renderReveal(result) {
   const done = result?.complete;
   const { creature, pieces } = done
@@ -250,7 +250,7 @@ function renderReveal(result) {
     if (i < pieces.length) d.className = 'on';
     dots.append(d);
   }
-  box.setAttribute('aria-label', `Mystery critter, ${pieces.length} of ${PIECES} pieces found`);
+  box.setAttribute('aria-label', `Mystery pet, ${pieces.length} of ${PIECES} pieces found`);
 }
 
 function celebrate({ creature: c, firstTime, justFoundAll }) {
@@ -276,13 +276,9 @@ function celebrate({ creature: c, firstTime, justFoundAll }) {
   meta.textContent = `${numberLabel(c)} · ${type.icon} ${type.label} type${rarity}`;
   meta.className = `meta ${c.rarity}`;
   $('complete-all').hidden = !justFoundAll;
-  $('see-critters').dataset.tab = mode;
+  $('see-pets').dataset.tab = mode;
 
   fanfare();
   confetti(big, c.rarity === 'common' ? 40 : 80);
-  let speech = prev ? `Whoa! ${headline}` : `${headline} It's in your collection now!`;
-  if (c.rarity === 'rare') speech += " It's a rare critter!";
-  if (c.rarity === 'super') speech += ' Wow, a super rare critter!';
-  if (justFoundAll) speech += ' You found every critter!';
-  say(speech);
+  say(P.found(c, prev, firstTime, c.rarity, justFoundAll));
 }

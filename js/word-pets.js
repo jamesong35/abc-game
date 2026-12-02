@@ -1,5 +1,5 @@
-// The critters found in Find the Word: their own set of 50, separate from the
-// letter critters. Drawn in code from their parts (see creature-art.js).
+// The pets found in Find the Word: their own set of 50, separate from the
+// letter pets. Drawn in code from their parts (see creature-art.js).
 import { buildSet } from './creatures.js';
 
 const WORD_FAMILIES = [
