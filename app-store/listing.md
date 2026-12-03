@@ -98,14 +98,17 @@ Already answered in the app's Info.plist (`ITSAppUsesNonExemptEncryption = NO`),
 
 ## Screenshots
 
-Upload at least 3 (up to 10) per size. PNG or JPEG, no transparency, portrait or landscape.
+Ready to upload, in `app-store/screenshots/`, in this order:
 
-| Device | Size (pixels, portrait) | Simulator to capture from |
-|---|---|---|
-| iPhone 6.9" (required) | 1320 × 2868 | iPhone 17 Pro Max |
-| iPad 13" (required, since the app runs on iPad) | 2064 × 2752 | iPad Pro 13-inch (M5) |
+| # | Shows | iPhone 6.9" (1320 × 2868, portrait) | iPad 13" (2752 × 2064, landscape) |
+|---|---|---|---|
+| 1 | Home screen | `iphone-6.9/1-home.png` | `ipad-13/1-home.png` |
+| 2 | Find the Letter, critter half revealed | `iphone-6.9/2-find-the-letter.png` | `ipad-13/2-find-the-letter.png` |
+| 3 | A critter evolving | `iphone-6.9/3-critter-evolved.png` | `ipad-13/3-critter-evolved.png` |
+| 4 | Critter collection | `iphone-6.9/4-collection.png` | `ipad-13/4-collection.png` |
+| 5 | Explore Letters | `iphone-6.9/5-explore-letters.png` | `ipad-13/5-explore-letters.png` |
 
-Suggested shots: home screen, Explore Letters ("A is for Apple"), Find the Letter mid-game with a critter half-revealed, a finished critter, the critter collection.
+Taken from the iPhone 18 Pro Max and iPad Pro 13-inch (M5) simulators, with the status bar set to 9:41 and full battery.
 
 ## Before submitting
 
