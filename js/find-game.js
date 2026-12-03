@@ -102,6 +102,11 @@ function start(c) {
   letterCase = c;
   saveCase();
   updateCaseButtons();
+  // Switching mid-game keeps the same question; only the letters' style changes.
+  if (mode === 'letters' && target && !$('game').hidden) {
+    restyleLetters();
+    return;
+  }
   $('case-chooser').hidden = true;
   $('complete').hidden = true;
   $('game').hidden = false;
@@ -127,6 +132,16 @@ function letterChoices() {
     emoji: LETTERS.find((l) => l.letter === L).emoji,
     label: `${sizeWord()} ${L}`,
   }));
+}
+
+function restyleLetters() {
+  $('choices').querySelectorAll('.choice').forEach((b) => {
+    const L = b.dataset.letter;
+    b.querySelector('.choice-letter').textContent = shown(L);
+    b.setAttribute('aria-label', `${sizeWord()} ${L}`);
+  });
+  const t = $('prompt-text').querySelector('.target');
+  if (t) t.textContent = shown(target);
 }
 
 function wordChoices() {

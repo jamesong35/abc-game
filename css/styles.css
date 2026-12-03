@@ -285,6 +285,42 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 }
 .letter-detail .pill { grid-column: 1 / -1; justify-self: center; }
 
+/* Phones turned sideways: very little height, so fit Explore on one screen.
+   The grid gets 9 columns (3 rows of letters), and the detail card puts the
+   letter and picture side by side, all sized by the visible height. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #app { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .screen { min-height: calc(100dvh - 16px - env(safe-area-inset-bottom)); gap: 10px; }
+  #explore .home-btn { width: 52px; height: 52px; font-size: 26px; border-radius: 16px; }
+  #explore .bar h2 { font-size: 26px; }
+
+  .letter-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .letter-grid .tile {
+    aspect-ratio: auto;
+    height: calc((100dvh - 52px - 10px - 16px - 16px - env(safe-area-inset-bottom)) / 3);
+    max-height: 110px;
+    border-radius: 16px;
+    font-size: clamp(22px, 9dvh, 44px);
+  }
+  .letter-grid .tile.family { font-size: clamp(20px, 8dvh, 38px); }
+
+  .letter-detail { gap: 8px 16px; }
+  .detail-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 24px;
+    padding: 8px 16px;
+  }
+  .detail-letter { font-size: 30dvh; }
+  .detail-letter.word { font-size: 26dvh; }
+  .detail-emoji { font-size: 26dvh; }
+  .detail-word { flex-basis: 100%; text-align: center; font-size: 10dvh; line-height: 1.1; }
+  .arrow { width: 60px; height: 60px; font-size: 26px; }
+  .letter-detail .pill { min-height: 44px; font-size: 20px; padding: 4px 24px; }
+}
+
 /* ---------- Find the Letter ---------- */
 .case-toggle {
   flex: none;
