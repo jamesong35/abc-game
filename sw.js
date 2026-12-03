@@ -1,10 +1,11 @@
 // Offline support. Network first (so updates show up right away),
 // falling back to the saved copy when there's no connection.
-const CACHE = 'abc-game-v12';
+const CACHE = 'abc-game-v13';
 const SHELL = [
   './',
   'index.html',
   'css/styles.css',
+  'js/native-storage.js',
   'js/main.js',
   'js/letters.js',
   'js/phrases.js',
@@ -24,6 +25,9 @@ const SHELL = [
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
+  'fonts/baloo-2-latin-600-normal.woff2',
+  'fonts/baloo-2-latin-800-normal.woff2',
+  'fonts/andika-latin-700-normal.woff2',
 ];
 
 self.addEventListener('install', (e) => {

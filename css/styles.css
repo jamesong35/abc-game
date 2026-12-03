@@ -1,3 +1,9 @@
+/* Fonts are bundled (SIL Open Font License, see fonts/) so the game works
+   offline and never contacts another server. */
+@font-face { font-family: 'Baloo 2'; font-weight: 600; font-display: swap; src: url('../fonts/baloo-2-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; font-display: swap; src: url('../fonts/baloo-2-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Andika'; font-weight: 700; font-display: swap; src: url('../fonts/andika-latin-700-normal.woff2') format('woff2'); }
+
 :root {
   --bg: #fff7e6;
   --ink: #2b2d42;

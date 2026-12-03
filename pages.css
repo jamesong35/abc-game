@@ -1,0 +1,10 @@
+/* Styles for the privacy and support pages. */
+@font-face { font-family: 'Baloo 2'; font-weight: 600; src: url('fonts/baloo-2-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('fonts/baloo-2-latin-800-normal.woff2') format('woff2'); }
+body { margin: 0; background: #fff7e6; color: #2b2d42; font: 18px/1.6 system-ui, -apple-system, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, h2 { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; line-height: 1.2; }
+h1 { font-size: 40px; margin: 0 0 4px; color: #ef476f; }
+h2 { font-size: 24px; margin: 32px 0 8px; color: #219ebc; }
+.meta { margin-top: 0; color: #6c6f80; }
+a { color: #219ebc; }

@@ -56,3 +56,18 @@ Use `abcDebug.letters` for Find the Letter and `abcDebug.words` for Find the Wor
 - `abcDebug.words.findAllBut(1)`: find every word pet but one
 - `abcDebug.letters.setCurrent('embit')`: make a specific pet the next mystery
 - `abcDebug.words.reset()`: clear that collection's progress
+
+## iOS app (App Store)
+
+The iOS app wraps the game with [Capacitor](https://capacitorjs.com). Needs Node 24 (`nvm use`) and Xcode.
+
+```bash
+npm install
+npm run sync   # copy the game into www/ and the iOS project
+npx cap open ios
+```
+
+- `tools/build-web.mjs` copies the game files into `www/` (leaving out `tools/`, `voice-samples/` and the service worker).
+- `js/native-storage.js` starts the game. In the app it also backs up saved progress to native storage, so iOS can't wipe it.
+- `npm run icons` then `npm run assets` remake the app icon and splash screen from `icons/icon-full.svg`.
+- `privacy.html` and `support.html` are the App Store privacy and support pages (served with GitHub Pages). `app-store/listing.md` has the listing text.

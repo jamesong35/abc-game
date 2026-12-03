@@ -1,0 +1,21 @@
+{
+  "name": "abc-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:web": "node tools/build-web.mjs",
+    "ios": "npm run build:web && cap sync ios && cap open ios",
+    "sync": "npm run build:web && cap sync ios",
+    "assets": "capacitor-assets generate --ios --iconBackgroundColor '#fff7e6' --splashBackgroundColor '#fff7e6'",
+    "icons": "node tools/make-app-icons.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@fontsource/andika": "^5.3.0",
+    "@fontsource/baloo-2": "^5.3.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.jamesong35.abcgame",
+  "appName": "ABC Game",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#fff7e6"
+  }
+}
