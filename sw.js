@@ -1,6 +1,6 @@
 // Offline support. Network first (so updates show up right away),
 // falling back to the saved copy when there's no connection.
-const CACHE = 'abc-game-v11';
+const CACHE = 'abc-game-v12';
 const SHELL = [
   './',
   'index.html',
