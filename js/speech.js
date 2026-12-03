@@ -73,7 +73,7 @@ if (synth) {
 export const speechAvailable = () => !!synth || (clipNames.size > 0 && !!(window.AudioContext || window.webkitAudioContext));
 
 // --- Recorded clips ---------------------------------------------------------
-// Pre-made AI voice clips (audio/*.m4a, made with Kokoro) sound the same on
+// Pre-made AI voice clips (audio/*.m4a, voiced by Google Cloud's en-US-Neural2-F) sound the same on
 // every device. audio/clips.json lists which clips exist; anything without a
 // clip falls back to the device voice.
 let clipNames = new Set();
