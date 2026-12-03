@@ -4,3 +4,4 @@ dist/
 .env
 tools/node_modules/
 tools/package-lock.json
+voice-samples/
