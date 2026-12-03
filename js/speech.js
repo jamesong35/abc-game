@@ -106,7 +106,9 @@ function trim(ctx, buf) {
 function loadClip(ctx, name) {
   if (!buffers.has(name)) {
     const p = fetch(`audio/${name}.m4a`)
-      .then((r) => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); })
+      // The iOS app (Capacitor) serves audio files without an HTTP status, so
+      // status 0 counts as loaded. A missing or broken file still fails to decode.
+      .then((r) => { if (!r.ok && r.status !== 0) throw new Error(name); return r.arrayBuffer(); })
       .then((b) => new Promise((ok, fail) => ctx.decodeAudioData(b, ok, fail)))
       .then((buf) => trim(ctx, buf));
     p.catch(() => buffers.delete(name)); // allow a retry later
