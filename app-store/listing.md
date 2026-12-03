@@ -109,6 +109,5 @@ Suggested shots: home screen, Explore Letters ("A is for Apple"), Find the Lette
 
 ## Before submitting
 
-- [ ] Replace `CONTACT_EMAIL` in `privacy.html` and `support.html` with a real address.
 - [ ] Turn on GitHub Pages and check both URLs above load.
 - [ ] Upload a build from Xcode and test it with TestFlight.
