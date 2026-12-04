@@ -74,15 +74,17 @@ Already answered in the app's Info.plist (`ITSAppUsesNonExemptEncryption = NO`),
 
 Ready to upload, in `app-store/screenshots/`, in this order:
 
-| # | Shows | iPhone 6.9" (1320 × 2868, portrait) | iPad 13" (2752 × 2064, landscape) |
-|---|---|---|---|
-| 1 | Home screen | `iphone-6.9/1-home.png` | `ipad-13/1-home.png` |
-| 2 | Find the Letter, critter half revealed | `iphone-6.9/2-find-the-letter.png` | `ipad-13/2-find-the-letter.png` |
-| 3 | A critter evolving | `iphone-6.9/3-critter-evolved.png` | `ipad-13/3-critter-evolved.png` |
-| 4 | Critter collection | `iphone-6.9/4-collection.png` | `ipad-13/4-collection.png` |
-| 5 | Explore Letters | `iphone-6.9/5-explore-letters.png` | `ipad-13/5-explore-letters.png` |
+| # | Shows | iPhone 6.3" (1206 × 2622, portrait) | iPhone 6.9" (1320 × 2868, portrait) | iPad 13" (2752 × 2064, landscape) |
+|---|---|---|---|---|
+| 1 | Home screen | `iphone-6.3/1-home.png` | `iphone-6.9/1-home.png` | `ipad-13/1-home.png` |
+| 2 | Find the Letter, pet half revealed | `iphone-6.3/2-find-the-letter.png` | `iphone-6.9/2-find-the-letter.png` | `ipad-13/2-find-the-letter.png` |
+| 3 | A pet evolving | `iphone-6.3/3-critter-evolved.png` | `iphone-6.9/3-critter-evolved.png` | `ipad-13/3-critter-evolved.png` |
+| 4 | Pet collection | `iphone-6.3/4-collection.png` | `iphone-6.9/4-collection.png` | `ipad-13/4-collection.png` |
+| 5 | Explore Letters | `iphone-6.3/5-explore-letters.png` | `iphone-6.9/5-explore-letters.png` | `ipad-13/5-explore-letters.png` |
 
-Taken from the iPhone 18 Pro Max and iPad Pro 13-inch (M5) simulators, with the status bar set to 9:41 and full battery.
+The iPhone 6.3" set is required: App Store Connect needs at least one screenshot for that size. The 6.9" set is optional.
+
+The 6.9" and iPad sets were taken from the iPhone 18 Pro Max and iPad Pro 13-inch (M5) simulators, with the status bar set to 9:41 and full battery. The 6.3" set is the 6.9" set scaled down; both have the same proportions.
 
 ## Before submitting
 
