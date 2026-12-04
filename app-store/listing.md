@@ -68,7 +68,7 @@ Already answered in the app's Info.plist (`ITSAppUsesNonExemptEncryption = NO`),
 
 > This is an alphabet and first-words game for young children. There are no accounts, purchases, ads, analytics, network requests or external links. All content, including voice clips and fonts, is bundled in the app.
 >
-> Home screen: "Play" opens Find the Letter or Find the Word (listen, then tap the right answer; five correct answers reveal a critter). "Explore" shows letters and word families to tap and hear. "Collect" shows the critters found so far.
+> Home screen: "Play" opens Find the Letter or Find the Word (listen, then tap the right answer; five correct answers reveal a pet). "Explore" shows letters and word families to tap and hear. "Collect" shows the pets found so far.
 
 ## Screenshots
 
