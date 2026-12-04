@@ -22,45 +22,19 @@ Copy these into App Store Connect. Character limits are in brackets.
 
 ## Promotional text [170]
 
-Learn letters and first words, then collect cute critters! No ads, no in-app purchases, no data collected. Works offline.
+A simple, fun way for kids to learn their ABCs! Correctly identify letters and basic words to earn cute pets as rewards! No ads, no in-app purchases, no data collected.
 
 ## Description [4000]
 
-Help your child learn the alphabet and their first words with a friendly voice, big tappable letters and a growing collection of critters to discover.
+Find the Letter is an ABC learning game. Kids will hear a letter and need to select the correct one among four possible options. Answering five questions correctly will earn a pet reward! There is also a more advanced phonics level, where kids will need to select a basic word among four possible word options to help them learn the sound each letter makes. As kids continue to play the game, they can build their collection of pets and try to collect them all!
 
-EXPLORE
-• Letters: tap any letter from A to Z to see it and hear it: "A is for Apple!"
-• Words: step through word families like cat, hat and bat, and hear each word sounded out and spelled.
-
-PLAY
-• Find the Letter: listen, then tap the right letter. Practise capitals (ABC) or lowercase (abc).
-• Find the Word: listen, then tap the right three-letter word. Each round uses one word family, so children learn to notice the first sound.
-
-COLLECT
-• Every five correct answers reveal a mystery critter for your child's collection.
-• 31 Letter Critters and 50 Word Critters to find, with types and rare finds.
-• Find a family again to watch it evolve.
-
-MADE FOR LITTLE HANDS
-• Clear voice for every letter and word
-• Big buttons and a simple layout, no reading needed
-• Easy-to-read letters, with the a and g shapes children learn in school
-• Works on iPhone and iPad, in any orientation
-• Plays even with the silent switch on
-
-SAFE FOR KIDS
-• No ads
-• No in-app purchases
-• No accounts or sign-in
-• No data collected
-• No links out of the app
-• Works fully offline
+The game was made to be safe for kids: no ads, no in-app purchases, no accounts, no data collected, no links out of the app, and works offline.
 
 ## Keywords [100, comma-separated]
 
 Words already in the app name (ABC, kids, learning, game) count automatically, so they are left out.
 
-alphabet,letters,phonics,preschool,toddler,kindergarten,reading,spelling,words,learn,first words
+ABCs,alphabet,letters,phonics,preschool,toddler,kindergarten,reading,spelling,words,learn
 
 ## What's New (version 1.0)
 
